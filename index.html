@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Point - Sportello H24</title>
+    <style>
+        :root {
+            --primary-color: #6a1b9a; /* Viola: colore della consapevolezza */
+            --secondary-color: #4a148c;
+            --bg-light: #f8f9fa;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .chat-container {
+            flex: 1;
+            max-width: 600px;
+            margin: 20px auto;
+            width: 90%;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        #chat-window {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .operator {
+            background: #f1f0f0;
+            color: var(--text-dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .user {
+            background: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .input-area {
+            border-top: 1px solid #eee;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover { background: var(--secondary-color); }
+
+        .status { font-size: 12px; color: #4caf50; font-weight: bold; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2 style="margin:0;">SAFE POINT</h2>
+    <span style="font-size: 12px; opacity: 0.8;">Protezione e Sicurezza - ITET Milazzo</span>
+</header>
+
+<div class="chat-container">
+    <div id="chat-window">
+        <div class="status">● OPERATORE DISPONIBILE H24</div>
+        <div class="bubble operator">
+            Buongiorno. Siamo il team di Safe Point. Offriamo un primo soccorso emotivo digitale per aiutarti a riconoscere e contrastare lo stalking. Come possiamo aiutarti oggi?
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Scrivi una domanda..." onkeypress="checkEnter(event)">
+        <button onclick="handleChat()">Invia</button>
+    </div>
+</div>
+
+<script>
+    const chatWindow = document.getElementById('chat-window');
+    const userInput = document.getElementById('userInput');
+
+    // Mappa delle risposte basata sul progetto Safe Point[cite: 1]
+    const knowledgeBase = {
+        "chi siete": "Siamo una mini-impresa dell'ITET Leonardo da Vinci di Milazzo nata nel 2025/26. Il nostro team lavora con il metodo Cooperative Learning per promuovere relazioni sane[cite: 1].",
+        "stalking": "I giovani tra i 14 e i 25 anni sono i più esposti allo stalking. Safe Point offre uno spazio discreto per riconoscere abusi psicologici ed emotivi[cite: 1].",
+        "costo": "Il nostro sportello di ascolto è completamente gratuito per eliminare ogni barriera economica. È una scelta fondamentale del nostro modello di business sociale[cite: 1].",
+        "aiuto": "Offriamo percorsi guidati e chat con professionisti. Inoltre, prevediamo la distribuzione di strumenti di autodifesa come lo spray al peperoncino[cite: 1].",
+        "ecologico": "Oltre all'impatto sociale, Safe Point è ecologico per natura, operando principalmente su canali digitali[cite: 1].",
+        "guadagno": "I nostri utili (proiettati in 400€ annui con la vendita di 200 spray) vengono interamente reinvestiti nello sviluppo sociale del progetto[cite: 1]."
+    };
+
+    function checkEnter(e) { if (e.key === 'Enter') handleChat(); }
+
+    function handleChat() {
+        const text = userInput.value.trim().toLowerCase();
+        if (text === "") return;
+
+        // Visualizza domanda utente
+        addBubble(userInput.value, 'user');
+        userInput.value = "";
+
+        // Genera risposta automatica
+        setTimeout(() => {
+            let response = "Grazie per il tuo messaggio. Puoi chiederci chi siamo, cos'è lo stalking, i costi del servizio o come aiutiamo concretamente[cite: 1].";
+            
+            for (let key in knowledgeBase) {
+                if (text.includes(key)) {
+                    response = knowledgeBase[key];
+                    break;
+                }
+            }
+            addBubble(response, 'operator');
+        }, 800);
+    }
+
+    function addBubble(text, sender) {
+        const div = document.createElement('div');
+        div.className = `bubble ${sender}`;
+        div.innerText = text;
+        chatWindow.appendChild(div);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
